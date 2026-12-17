@@ -8,6 +8,8 @@
 <meta property="og:title" content="Lost Boys — A VR extraction shooter in the sky">
 <meta property="og:description" content="Leap from an airship, fly between floating islands, loot, fight and get out alive. Coming to Meta Quest 3.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://pennogt9.github.io/lost-boys-site/images/flying.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -57,10 +59,10 @@
   .hero {
     position: relative; min-height: 100vh; display: flex; align-items: center;
     overflow: hidden; isolation: isolate;
-    /* Replace with key art: background: url("images/hero.jpg") center/cover; */
     background:
-      radial-gradient(ellipse 80% 50% at 70% 30%, rgba(241,207,140,0.35), transparent 60%),
-      linear-gradient(to bottom, #2a3a4c 0%, #4f6477 38%, #8e9aa0 62%, #c9a874 80%, #3a2a1e 100%);
+      linear-gradient(90deg, rgba(13,17,23,0.88) 0%, rgba(13,17,23,0.55) 38%, rgba(13,17,23,0.05) 70%),
+      url("images/flying.webp") 62% center / cover no-repeat,
+      #2a3a4c;
   }
   .hero::after {
     content: ""; position: absolute; inset: auto 0 0 0; height: 40%; z-index: -1;
@@ -159,6 +161,49 @@
     .feature:nth-of-type(even) .shot { order: 0; }
   }
 
+  .shot.stack { overflow: visible; }
+  .shot.stack .inset {
+    position: absolute; width: 46%; height: auto; aspect-ratio: 16/10; right: -18px; bottom: -28px;
+    border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+  }
+  @media (max-width: 860px) { .shot.stack .inset { right: 10px; bottom: -20px; } }
+  .shot img, .duo img, .gallery img { transition: transform .6s ease; }
+  .shot:hover img:not(.inset) { transform: scale(1.03); }
+
+  /* trust no one */
+  .trust { background: linear-gradient(to bottom, var(--ink), #1a1210 50%, var(--ink)); }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 56px; }
+  .duo figure { position: relative; border: 1px solid rgba(181,86,47,0.35); border-radius: 3px; overflow: hidden; aspect-ratio: 16/10; }
+  .duo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .duo figure:hover img { transform: scale(1.04); }
+  .duo figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 60px 26px 22px;
+    background: linear-gradient(to top, rgba(13,17,23,0.95), transparent);
+  }
+  .duo figcaption b { display: block; font-family: var(--display); font-weight: 900; text-transform: uppercase; font-size: 30px; line-height: 1; letter-spacing: .02em; }
+  .duo figcaption span { color: var(--muted); font-size: 15px; }
+  .trust .label { color: var(--rust); }
+  @media (max-width: 860px) { .duo { grid-template-columns: 1fr; } }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 12px; margin-top: 56px; }
+  .gallery figure { position: relative; overflow: hidden; border-radius: 3px; border: 1px solid var(--line); cursor: zoom-in; background: var(--ink-3); }
+  .gallery figure.wide { grid-column: span 2; }
+  .gallery figure.big { grid-column: span 2; grid-row: span 2; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery figure:hover img { transform: scale(1.05); }
+  .gallery figcaption {
+    position: absolute; inset: auto 0 0 0; padding: 36px 16px 12px; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    background: linear-gradient(to top, rgba(13,17,23,0.9), transparent); opacity: 0; transition: opacity .25s;
+  }
+  .gallery figure:hover figcaption { opacity: 1; }
+  @media (max-width: 860px) { .gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 160px; } }
+  @media (hover: none) { .gallery figcaption { opacity: 1; } }
+  .lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(5,7,10,0.94); display: none; place-items: center; padding: 4vh 4vw; cursor: zoom-out; }
+  .lightbox.open { display: grid; }
+  .lightbox img { max-width: 100%; max-height: 86vh; border: 1px solid var(--line); border-radius: 3px; }
+  .lightbox p { margin-top: 14px; text-align: center; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; font-size: 13px; }
+
   /* islands */
   .islands { background: var(--ink-2); }
   .island-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
@@ -218,27 +263,13 @@
       <li><a href="#game">The Game</a></li>
       <li><a href="#islands">Islands</a></li>
       <li><a href="#arsenal">Arsenal</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#next">Coming Next</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="cloud c3"></div>
-  <svg class="island" viewBox="0 0 340 150" aria-hidden="true">
-    <path d="M10 40 Q60 20 120 30 Q200 14 260 28 Q320 24 332 44 L300 70 L250 110 L200 146 L160 120 L120 132 L80 96 L40 72 Z" fill="#2b2620"/>
-    <path d="M10 40 Q60 20 120 30 Q200 14 260 28 Q320 24 332 44 Q290 56 220 50 Q140 60 70 52 Q30 50 10 40 Z" fill="#4c5a3c"/>
-    <rect x="190" y="6" width="34" height="26" fill="#3a3530"/><rect x="198" y="0" width="6" height="10" fill="#3a3530"/>
-    <rect x="96" y="14" width="44" height="18" fill="#433b33"/>
-  </svg>
-  <svg class="island small" viewBox="0 0 340 150" aria-hidden="true">
-    <path d="M10 40 Q80 20 170 28 Q280 20 330 42 L280 80 L200 140 L140 100 L60 80 Z" fill="#2b2620"/>
-    <path d="M10 40 Q80 20 170 28 Q280 20 330 42 Q250 56 170 52 Q80 56 10 40 Z" fill="#4c5a3c"/>
-  </svg>
-  <div class="cloud c1"></div>
-  <div class="cloud c2"></div>
-  <div class="cloud c4"></div>
-
   <div class="wrap">
     <div class="hero-content">
       <span class="eyebrow">VR Extraction Shooter &middot; Meta Quest 3</span>
@@ -284,7 +315,7 @@
 <section>
   <div class="wrap">
     <div class="feature reveal">
-      <div class="shot sky placeholder" data-label="Flight screenshot"></div>
+      <div class="shot"><img src="images/airship.webp" alt="The airship drifting over a floating island" loading="lazy"></div>
       <div>
         <span class="label">Flight</span>
         <h3>Step off the deck</h3>
@@ -299,7 +330,7 @@
     </div>
 
     <div class="feature reveal">
-      <div class="shot placeholder" data-label="Gear / inventory screenshot"></div>
+      <div class="shot stack"><img src="images/inventory-bag.webp" alt="Stowing a stick grenade in a bag grid" loading="lazy"><img class="inset" src="images/inventory-table.webp" alt="A workbench with an M1 rifle and stick grenade" loading="lazy"></div>
       <div>
         <span class="label">Gear</span>
         <h3>Everything is physical</h3>
@@ -314,7 +345,7 @@
     </div>
 
     <div class="feature reveal">
-      <div class="shot placeholder" data-label="Combat screenshot"></div>
+      <div class="shot"><img src="images/combat-muzzle.webp" alt="Firing an SMG across the airfield" loading="lazy"></div>
       <div>
         <span class="label">Combat</span>
         <h3>Punchy, hands-on guns</h3>
@@ -330,6 +361,24 @@
   </div>
 </section>
 
+<section class="trust" id="trust">
+  <div class="wrap reveal">
+    <span class="label">Trust No One</span>
+    <h2>Your crew can rob you</h2>
+    <p class="lede">Your gear is really on you, so anyone in the raid can reach into your bag, including the friend standing next to you. Squad up, share the loot and hope they don't get greedy on the way home.</p>
+    <div class="duo">
+      <figure>
+        <img src="images/betrayal.webp" alt="Two crewmates with rifles lean over a player's open bag" loading="lazy">
+        <figcaption><b>Betrayal</b><span>The squad that raids together doesn't always leave together.</span></figcaption>
+      </figure>
+      <figure>
+        <img src="images/body.webp" alt="Looting the bag of a fallen player on the runway" loading="lazy">
+        <figcaption><b>Bodies stay</b><span>Fall in a raid and everything you carried is up for grabs.</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="islands" id="islands">
   <div class="wrap reveal">
     <span class="label">The Islands</span>
@@ -337,7 +386,7 @@
     <p class="lede">Each island has its own landmark, its own layout and its own dangers. Loot sits at fixed spots but rolls fresh every raid.</p>
     <div class="island-grid">
       <article class="card">
-        <div class="shot placeholder" data-label="Near island"></div>
+        <div class="shot"><img src="images/islands-near.webp" alt="Near island airfield hangars" loading="lazy"></div>
         <div class="card-body">
           <span class="tag">Near</span>
           <h3>The Airfield</h3>
@@ -353,7 +402,7 @@
         </div>
       </article>
       <article class="card">
-        <div class="shot placeholder" data-label="West island"></div>
+        <div class="shot"><img src="images/shanty-town.webp" alt="West island shanty town" loading="lazy"></div>
         <div class="card-body">
           <span class="tag">West</span>
           <h3>Shanty Town</h3>
@@ -377,6 +426,25 @@
     </div>
   </div>
 </section>
+
+<section id="gallery" style="padding-top:40px">
+  <div class="wrap reveal">
+    <span class="label">From the Raid</span>
+    <h2>Field footage</h2>
+    <p class="lede">Real in-headset captures from our playtests on Meta Quest 3.</p>
+    <div class="gallery">
+      <figure class="big"><img src="images/crew.webp" alt="A squadmate in goggles by an open bag high above the clouds" loading="lazy"><figcaption>The crew</figcaption></figure>
+      <figure class="wide"><img src="images/cave-flythrough.webp" alt="Flying out of a cave toward a floating island" loading="lazy"><figcaption>Flying out of the cave</figcaption></figure>
+      <figure><img src="images/drone.webp" alt="A scout drone firing down through the grass" loading="lazy"><figcaption>Scout drone</figcaption></figure>
+      <figure><img src="images/arrival.webp" alt="An extraction beam with the countdown on the platform" loading="lazy"><figcaption>Arrival</figcaption></figure>
+      <figure class="wide"><img src="images/pvp.webp" alt="Firing an SMG at a rival across the runway" loading="lazy"><figcaption>PvP on the runway</figcaption></figure>
+      <figure><img src="images/combat-corner.webp" alt="A rival aims a rifle around a hangar wall" loading="lazy"><figcaption>Corner peek</figcaption></figure>
+      <figure><img src="images/combat-tracer.webp" alt="A tracer round streaking across a hangar" loading="lazy"><figcaption>Tracers</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox" aria-hidden="true"><div><img alt=""><p></p></div></div>
 
 <div class="rule"></div>
 
@@ -417,6 +485,15 @@
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: 0.12 });
   document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+  const lb = document.getElementById('lightbox');
+  document.querySelectorAll('.gallery figure, .duo figure').forEach((f) => f.addEventListener('click', () => {
+    const img = f.querySelector('img');
+    lb.querySelector('img').src = img.src; lb.querySelector('img').alt = img.alt;
+    lb.querySelector('p').textContent = (f.querySelector('figcaption b') || f.querySelector('figcaption')).textContent;
+    lb.classList.add('open');
+  }));
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('open'); });
 </script>
 </body>
 </html>
